@@ -5,6 +5,7 @@ import DECard from '@/components/DECard';
 import QuestionCard from '@/components/QuestionCard';
 import ActionButtons from '@/components/ActionButtons';
 import DynamicBackground from '@/components/DynamicBackground';
+import ProgressBar from '@/components/ProgressBar';
 import { distrosData } from '@shared/distros';
 import { calculateDistroScores, type UserPreferences } from '@/lib/scoring';
 
@@ -28,6 +29,39 @@ export default function Quiz() {
 
     const visibleDEs = des.slice(deIndex, deIndex + 3);
     const visibleQuestions = questions.slice(questionIndex, questionIndex + 3);
+
+    // Load saved progress on mount
+    useEffect(() => {
+        const savedProgress = localStorage.getItem('quiz_progress');
+        if (savedProgress) {
+            try {
+                const progress = JSON.parse(savedProgress);
+                setStage(progress.stage);
+                setDeIndex(progress.deIndex);
+                setQuestionIndex(progress.questionIndex);
+                setLikedDEs(progress.likedDEs || []);
+                setDislikedDEs(progress.dislikedDEs || []);
+                setSuperLikedDEs(progress.superLikedDEs || []);
+                setAnswers(progress.answers || {});
+            } catch (e) {
+                console.error('Failed to load quiz progress', e);
+            }
+        }
+    }, []);
+
+    // Save progress whenever state changes
+    useEffect(() => {
+        const progress = {
+            stage,
+            deIndex,
+            questionIndex,
+            likedDEs,
+            dislikedDEs,
+            superLikedDEs,
+            answers,
+        };
+        localStorage.setItem('quiz_progress', JSON.stringify(progress));
+    }, [stage, deIndex, questionIndex, likedDEs, dislikedDEs, superLikedDEs, answers]);
 
     const handleDESwipe = useCallback((direction: 'left' | 'right' | 'super') => {
         const currentDE = des[deIndex];
@@ -85,6 +119,9 @@ export default function Quiz() {
 
             const results = calculateDistroScores(preferences);
 
+            // Clear saved progress
+            localStorage.removeItem('quiz_progress');
+
             // Store results and preferences for the results page
             localStorage.setItem('distro_results', JSON.stringify(results));
             localStorage.setItem('distro_preferences', JSON.stringify(preferences));
@@ -103,6 +140,7 @@ export default function Quiz() {
         setDislikedDEs([]);
         setSuperLikedDEs([]);
         setAnswers({});
+        localStorage.removeItem('quiz_progress'); // Clear saved progress
         if (des[0]) {
             setBgColors(des[0].colorPalette);
         }
@@ -132,19 +170,17 @@ export default function Quiz() {
                 {stage === 'de' && (
                     <>
                         <motion.div
-                            className="mb-6"
+                            className="mb-6 w-[750px] max-w-[90vw]"
                             initial={{ opacity: 0, y: -20 }}
                             animate={{ opacity: 1, y: 0 }}
                         >
+                            <ProgressBar current={deIndex + 1} total={des.length} className="mb-4" />
                             <h2 className="font-['Space_Grotesk'] text-2xl font-bold mb-2">
                                 Masaüstü Ortamı Tercihlerin
                             </h2>
                             <p className="text-gray-400">
                                 Beğendiğin DE'leri sağa, beğenmediklerini sola kaydır
                             </p>
-                            <div className="mt-2 text-sm text-gray-500">
-                                {deIndex + 1} / {des.length}
-                            </div>
                         </motion.div>
 
                         <div className="relative flex h-[420px] w-[750px] max-w-[90vw] items-center justify-center">
@@ -201,10 +237,11 @@ export default function Quiz() {
                 {stage === 'questions' && (
                     <>
                         <motion.div
-                            className="mb-6"
+                            className="mb-6 w-[750px] max-w-[90vw]"
                             initial={{ opacity: 0, y: -20 }}
                             animate={{ opacity: 1, y: 0 }}
                         >
+                            <ProgressBar current={questionIndex + 1} total={questions.length} className="mb-4" />
                             <h2 className="font-['Space_Grotesk'] text-2xl font-bold mb-2">
                                 Kritik Sorular
                             </h2>
