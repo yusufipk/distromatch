@@ -27,8 +27,8 @@ export default function Header() {
     >
       <Link href="/">
         <a className="flex items-center gap-3 group">
-          <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center group-hover:bg-white/[0.06] transition-colors duration-300">
-            <Terminal className="h-4 w-4 text-white/60" />
+          <div className="flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+            <img src="/distromatch_logo.png" alt="DistroMatch Logo" className="w-10 h-10 object-contain opacity-90 group-hover:opacity-100 transition-opacity" />
           </div>
           <div>
             <h1 className="text-base font-semibold text-white/90 tracking-tight" data-testid="text-logo">
@@ -43,8 +43,8 @@ export default function Header() {
         <button
           onClick={() => setIsOpen(!isOpen)}
           className={`flex items-center gap-2.5 px-4 py-2 rounded-full border transition-all duration-300 ${isOpen
-              ? 'bg-white/[0.06] border-white/20'
-              : 'bg-white/[0.02] border-white/[0.04] hover:bg-white/[0.04] hover:border-white/[0.1]'
+            ? 'bg-white/[0.06] border-white/20'
+            : 'bg-white/[0.02] border-white/[0.04] hover:bg-white/[0.04] hover:border-white/[0.1]'
             }`}
         >
           <div className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${isOpen ? 'bg-emerald-400' : 'bg-emerald-400/60'}`} />
