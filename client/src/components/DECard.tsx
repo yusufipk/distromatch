@@ -77,14 +77,15 @@ export default function DECard({ de, onSwipe, isTop }: DECardProps) {
       whileHover={isTop ? { scale: 1.02 } : {}}
       data-testid={`de-card-${de.id}`}
     >
-      <div 
+      <div
         className="relative w-[1000px] max-w-[95vw] rounded-3xl overflow-hidden"
         style={{
-          background: `linear-gradient(135deg, ${primaryColor}20, ${secondaryColor}30)`,
+          backgroundColor: '#131b2e',
+          backgroundImage: `linear-gradient(135deg, ${primaryColor}20, ${secondaryColor}30)`,
         }}
       >
-        <div className="absolute inset-0 backdrop-blur-xl" />
-        <div 
+        <div className="absolute inset-0" />
+        <div
           className="absolute inset-0 rounded-3xl"
           style={{
             border: `2px solid ${primaryColor}40`,
@@ -94,7 +95,7 @@ export default function DECard({ de, onSwipe, isTop }: DECardProps) {
 
         <motion.div
           className="absolute top-6 right-6 z-20 rounded-xl px-4 py-2 font-bold text-white"
-          style={{ 
+          style={{
             opacity: likeOpacity,
             backgroundColor: '#22C55E',
             boxShadow: '0 0 20px rgba(34, 197, 94, 0.5)',
@@ -105,7 +106,7 @@ export default function DECard({ de, onSwipe, isTop }: DECardProps) {
 
         <motion.div
           className="absolute top-6 left-6 z-20 rounded-xl px-4 py-2 font-bold text-white"
-          style={{ 
+          style={{
             opacity: dislikeOpacity,
             backgroundColor: '#EF4444',
             boxShadow: '0 0 20px rgba(239, 68, 68, 0.5)',
@@ -125,7 +126,7 @@ export default function DECard({ de, onSwipe, isTop }: DECardProps) {
                   e.currentTarget.style.display = 'none';
                 }}
               />
-              <div 
+              <div
                 className="absolute inset-0 w-[620px]"
                 style={{
                   background: `linear-gradient(90deg, transparent 60%, ${primaryColor}40 100%)`,
@@ -133,9 +134,9 @@ export default function DECard({ de, onSwipe, isTop }: DECardProps) {
               />
             </div>
           )}
-          
+
           <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
-            <div 
+            <div
               className="mb-3 flex h-12 w-12 items-center justify-center rounded-lg"
               style={{
                 background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`,
@@ -145,7 +146,7 @@ export default function DECard({ de, onSwipe, isTop }: DECardProps) {
               <StyleIcon className="h-6 w-6 text-white" />
             </div>
 
-            <h2 
+            <h2
               className="mb-1 font-['Space_Grotesk'] text-2xl font-bold"
               style={{ color: primaryColor }}
             >
@@ -157,25 +158,25 @@ export default function DECard({ de, onSwipe, isTop }: DECardProps) {
             </p>
 
             <div className="flex flex-wrap justify-center gap-1.5">
-              <span 
+              <span
                 className="rounded-full px-2.5 py-1 text-[10px] font-medium"
-                style={{ 
+                style={{
                   backgroundColor: `${primaryColor}30`,
                   color: primaryColor,
                 }}
               >
                 {styleLabels[de.style] || de.style}
               </span>
-              <span 
+              <span
                 className="rounded-full px-2.5 py-1 text-[10px] font-medium"
-                style={{ 
+                style={{
                   backgroundColor: `${secondaryColor}30`,
                   color: secondaryColor,
                 }}
               >
                 {resourceLabels[de.resourceUsage] || de.resourceUsage}
               </span>
-              <span 
+              <span
                 className="rounded-full px-2.5 py-1 text-[10px] font-medium bg-white/10 text-gray-300"
               >
                 Özelleştirme: {de.customization}

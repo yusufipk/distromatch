@@ -45,14 +45,15 @@ export default function QuestionCard({ question, onSwipe, isTop, questionNumber,
       whileHover={isTop ? { scale: 1.02 } : {}}
       data-testid={`question-card-${question.id}`}
     >
-      <div 
+      <div
         className="relative w-[700px] max-w-[85vw] rounded-3xl overflow-hidden"
         style={{
-          background: `linear-gradient(135deg, ${primaryColor}20, ${secondaryColor}30)`,
+          backgroundColor: '#131b2e',
+          backgroundImage: `linear-gradient(135deg, ${primaryColor}20, ${secondaryColor}30)`,
         }}
       >
-        <div className="absolute inset-0 backdrop-blur-xl" />
-        <div 
+        <div className="absolute inset-0" />
+        <div
           className="absolute inset-0 rounded-3xl"
           style={{
             border: `2px solid ${primaryColor}40`,
@@ -62,7 +63,7 @@ export default function QuestionCard({ question, onSwipe, isTop, questionNumber,
 
         <motion.div
           className="absolute top-6 right-6 z-20 flex items-center gap-2 rounded-xl px-4 py-2 font-bold text-white"
-          style={{ 
+          style={{
             opacity: yesOpacity,
             backgroundColor: '#22C55E',
             boxShadow: '0 0 20px rgba(34, 197, 94, 0.5)',
@@ -74,7 +75,7 @@ export default function QuestionCard({ question, onSwipe, isTop, questionNumber,
 
         <motion.div
           className="absolute top-6 left-6 z-20 flex items-center gap-2 rounded-xl px-4 py-2 font-bold text-white"
-          style={{ 
+          style={{
             opacity: noOpacity,
             backgroundColor: '#EF4444',
             boxShadow: '0 0 20px rgba(239, 68, 68, 0.5)',
@@ -88,8 +89,8 @@ export default function QuestionCard({ question, onSwipe, isTop, questionNumber,
           <div className="mb-4 text-sm font-medium text-gray-400">
             Soru {questionNumber} / {totalQuestions}
           </div>
-          
-          <div 
+
+          <div
             className="mb-8 flex h-20 w-20 items-center justify-center rounded-full"
             style={{
               background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`,
@@ -99,7 +100,7 @@ export default function QuestionCard({ question, onSwipe, isTop, questionNumber,
             <span className="text-3xl font-bold text-white">?</span>
           </div>
 
-          <h2 
+          <h2
             className="mb-6 font-['Space_Grotesk'] text-3xl font-bold max-w-lg"
             style={{ color: primaryColor }}
           >

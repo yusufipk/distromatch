@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Terminal, Sparkles } from 'lucide-react';
+import { distros } from '@shared/distros';
 
 export default function Header() {
   return (
@@ -10,7 +11,7 @@ export default function Header() {
       transition={{ delay: 0.1 }}
     >
       <div className="flex items-center gap-4">
-        <motion.div 
+        <motion.div
           className="relative rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 p-3"
           whileHover={{ scale: 1.05, rotate: 5 }}
           style={{ boxShadow: '0 0 30px rgba(168, 85, 247, 0.4)' }}
@@ -31,10 +32,10 @@ export default function Header() {
           <p className="text-xs text-white/50">Sana uygun Linux'u bul</p>
         </div>
       </div>
-      
+
       <div className="flex items-center gap-2 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 px-4 py-2">
         <div className="h-2 w-2 rounded-full bg-green-400 animate-pulse" />
-        <span className="text-sm text-white/70">6 Dağıtım</span>
+        <span className="text-sm text-white/70">{distros.length} Dağıtım</span>
       </div>
     </motion.header>
   );
