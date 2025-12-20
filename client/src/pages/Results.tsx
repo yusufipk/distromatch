@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
 import { motion } from 'framer-motion';
 import ResultsScreen from '@/components/ResultsScreen';
-import DynamicBackground from '@/components/DynamicBackground';
+import Header from '@/components/Header';
 import ShareButton from '@/components/ShareButton';
 import type { ScoredDistro, UserPreferences } from '@/lib/scoring';
 import type { RoastContext } from '@/data/roasts';
@@ -11,7 +11,6 @@ export default function Results() {
     const [, setLocation] = useLocation();
     const [results, setResults] = useState<ScoredDistro[]>([]);
     const [preferences, setPreferences] = useState<UserPreferences | null>(null);
-    const [bgColors, setBgColors] = useState<string[]>(['#1a1a2e', '#16213e', '#0f3460']);
 
     useEffect(() => {
         const storedResults = localStorage.getItem('distro_results');
@@ -21,10 +20,6 @@ export default function Results() {
             const parsedResults = JSON.parse(storedResults);
             setResults(parsedResults);
             setPreferences(JSON.parse(storedPreferences));
-
-            if (parsedResults.length > 0) {
-                setBgColors(parsedResults[0].colorPalette);
-            }
         } else {
             // Redirect to quiz if no results found
             setLocation('/quiz');
@@ -56,39 +51,42 @@ export default function Results() {
     if (results.length === 0 || !preferences) return null;
 
     return (
-        <div className="relative min-h-screen">
-            <DynamicBackground colors={bgColors} />
+        <div className="relative min-h-screen bg-[#0a0a0f]">
+            {/* Subtle gradient background */}
+            <div className="fixed inset-0 bg-gradient-to-br from-[#0a0a0f] via-[#0d0d14] to-[#0a0a0f]" />
 
-            {/* Celebration confetti */}
-            <div className="fixed inset-0 pointer-events-none z-50">
-                {[...Array(50)].map((_, i) => (
+            {/* Minimal ambient glow */}
+            <div className="fixed top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-emerald-500/3 blur-[100px] rounded-full" />
+
+            {/* Minimal confetti - just a few particles */}
+            <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
+                {[...Array(15)].map((_, i) => (
                     <motion.div
                         key={i}
-                        className="absolute w-2 h-2 rounded-full"
+                        className="absolute w-1 h-1 rounded-full bg-white/30"
                         style={{
-                            background: ['#8B5CF6', '#EC4899', '#3B82F6'][i % 3],
                             left: `${Math.random() * 100}%`,
-                            top: '-10%',
+                            top: '-5%',
                         }}
                         animate={{
                             y: ['0vh', '110vh'],
-                            x: [0, Math.random() * 100 - 50],
-                            rotate: [0, 360],
-                            opacity: [1, 0],
+                            opacity: [0.3, 0],
                         }}
                         transition={{
-                            duration: 3 + Math.random() * 2,
-                            delay: Math.random() * 0.5,
-                            ease: "easeOut",
+                            duration: 4 + Math.random() * 3,
+                            delay: Math.random() * 1,
+                            ease: "linear",
                         }}
                     />
                 ))}
             </div>
 
-            <div className="relative z-10 pt-24 pb-8">
+            <Header />
+
+            <div className="relative z-10 pt-20 pb-8">
                 <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
                 >
                     <ResultsScreen
@@ -100,9 +98,9 @@ export default function Results() {
 
                 {/* Share Button */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1.5 }}
+                    transition={{ delay: 1 }}
                     className="flex justify-center mt-8"
                 >
                     <ShareButton distros={results} />

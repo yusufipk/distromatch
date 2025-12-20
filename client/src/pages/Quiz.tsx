@@ -4,7 +4,7 @@ import { useLocation } from 'wouter';
 import DECard from '@/components/DECard';
 import QuestionCard from '@/components/QuestionCard';
 import ActionButtons from '@/components/ActionButtons';
-import DynamicBackground from '@/components/DynamicBackground';
+import Header from '@/components/Header';
 import ProgressBar from '@/components/ProgressBar';
 import { distrosData } from '@shared/distros';
 import { calculateDistroScores, type UserPreferences } from '@/lib/scoring';
@@ -21,8 +21,7 @@ export default function Quiz() {
     const [dislikedDEs, setDislikedDEs] = useState<string[]>([]);
     const [superLikedDEs, setSuperLikedDEs] = useState<string[]>([]);
 
-    const [answers, setAnswers] = useState<Record<string, boolean>>({});
-    const [bgColors, setBgColors] = useState<string[]>(distrosData.desktopEnvironments[0]?.colorPalette || ['#1a1a2e', '#16213e', '#0f3460']);
+    const [answers, setAnswers] = useState<Record<string, boolean | null>>({});
 
     const des = distrosData.desktopEnvironments;
     const questions = distrosData.criticalQuestions;
@@ -80,21 +79,16 @@ export default function Quiz() {
 
         if (nextIndex >= des.length) {
             setStage('questions');
-            if (questions[0]) {
-                setBgColors(questions[0].colorPalette);
-            }
-        } else if (des[nextIndex]) {
-            setBgColors(des[nextIndex].colorPalette);
         }
-    }, [deIndex, des, questions]);
+    }, [deIndex, des]);
 
-    const handleQuestionSwipe = useCallback((direction: 'left' | 'right') => {
+    const handleQuestionSwipe = useCallback((direction: 'left' | 'right' | 'neutral') => {
         const currentQuestion = questions[questionIndex];
         if (!currentQuestion) return;
 
         const updatedAnswers = {
             ...answers,
-            [currentQuestion.id]: direction === 'right'
+            [currentQuestion.id]: direction === 'neutral' ? null : direction === 'right'
         };
         setAnswers(updatedAnswers);
 
@@ -127,8 +121,6 @@ export default function Quiz() {
             localStorage.setItem('distro_preferences', JSON.stringify(preferences));
 
             setLocation('/results');
-        } else if (questions[nextIndex]) {
-            setBgColors(questions[nextIndex].colorPalette);
         }
     }, [questionIndex, questions, likedDEs, dislikedDEs, superLikedDEs, answers, setLocation]);
 
@@ -140,11 +132,8 @@ export default function Quiz() {
         setDislikedDEs([]);
         setSuperLikedDEs([]);
         setAnswers({});
-        localStorage.removeItem('quiz_progress'); // Clear saved progress
-        if (des[0]) {
-            setBgColors(des[0].colorPalette);
-        }
-    }, [des]);
+        localStorage.removeItem('quiz_progress');
+    }, []);
 
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -155,6 +144,7 @@ export default function Quiz() {
             } else if (stage === 'questions' && questionIndex < questions.length) {
                 if (e.key === 'ArrowLeft') handleQuestionSwipe('left');
                 else if (e.key === 'ArrowRight') handleQuestionSwipe('right');
+                else if (e.key === 'ArrowDown') handleQuestionSwipe('neutral');
             }
         };
 
@@ -163,27 +153,33 @@ export default function Quiz() {
     }, [stage, deIndex, questionIndex, des.length, questions.length, handleDESwipe, handleQuestionSwipe]);
 
     return (
-        <div className="relative min-h-screen">
-            <DynamicBackground colors={bgColors} />
+        <div className="relative min-h-screen bg-[#0a0a0f]">
+            {/* Subtle gradient background */}
+            <div className="fixed inset-0 bg-gradient-to-br from-[#0a0a0f] via-[#0d0d14] to-[#0a0a0f]" />
 
-            <div className="relative z-10 flex flex-col items-center justify-center min-h-screen pt-24 pb-8 text-center text-white">
+            {/* Minimal ambient glow */}
+            <div className="fixed top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-indigo-500/3 blur-[100px] rounded-full" />
+
+            <Header />
+
+            <div className="relative z-10 flex flex-col items-center justify-center min-h-screen pt-14 pb-6 text-center text-white">
                 {stage === 'de' && (
                     <>
                         <motion.div
-                            className="mb-6 w-[750px] max-w-[90vw]"
-                            initial={{ opacity: 0, y: -20 }}
+                            className="mb-4 w-[700px] max-w-[90vw]"
+                            initial={{ opacity: 0, y: -10 }}
                             animate={{ opacity: 1, y: 0 }}
                         >
                             <ProgressBar current={deIndex + 1} total={des.length} className="mb-4" />
-                            <h2 className="font-['Space_Grotesk'] text-2xl font-bold mb-2">
+                            <h2 className="text-xl font-semibold mb-2 tracking-tight">
                                 Masaüstü Ortamı Tercihlerin
                             </h2>
-                            <p className="text-gray-400">
+                            <p className="text-white/40 text-sm">
                                 Beğendiğin DE'leri sağa, beğenmediklerini sola kaydır
                             </p>
                         </motion.div>
 
-                        <div className="relative flex h-[420px] w-[750px] max-w-[90vw] items-center justify-center">
+                        <div className="relative flex h-[310px] w-[900px] max-w-[92vw] items-center justify-center">
                             <AnimatePresence>
                                 {visibleDEs.map((de, idx) => {
                                     const isTop = idx === 0;
@@ -193,17 +189,17 @@ export default function Quiz() {
                                             className="absolute"
                                             initial={{ scale: 0.95, opacity: 0 }}
                                             animate={{
-                                                scale: 1 - idx * 0.05,
-                                                y: idx * 15,
-                                                opacity: 1 - idx * 0.2,
+                                                scale: 1 - idx * 0.03,
+                                                y: idx * 10,
+                                                opacity: 1 - idx * 0.25,
                                                 zIndex: visibleDEs.length - idx,
                                             }}
                                             exit={{
-                                                x: 300,
+                                                x: 200,
                                                 opacity: 0,
-                                                transition: { duration: 0.3 }
+                                                transition: { duration: 0.25 }
                                             }}
-                                            transition={{ duration: 0.3 }}
+                                            transition={{ duration: 0.25 }}
                                         >
                                             <DECard
                                                 de={de}
@@ -217,10 +213,10 @@ export default function Quiz() {
                         </div>
 
                         <motion.div
-                            className="mt-8"
-                            initial={{ opacity: 0, y: 20 }}
+                            className="mt-6"
+                            initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.3 }}
+                            transition={{ delay: 0.2 }}
                         >
                             <ActionButtons
                                 onLike={() => handleDESwipe('right')}
@@ -237,20 +233,20 @@ export default function Quiz() {
                 {stage === 'questions' && (
                     <>
                         <motion.div
-                            className="mb-6 w-[750px] max-w-[90vw]"
-                            initial={{ opacity: 0, y: -20 }}
+                            className="mb-4 w-[640px] max-w-[90vw]"
+                            initial={{ opacity: 0, y: -10 }}
                             animate={{ opacity: 1, y: 0 }}
                         >
                             <ProgressBar current={questionIndex + 1} total={questions.length} className="mb-4" />
-                            <h2 className="font-['Space_Grotesk'] text-2xl font-bold mb-2">
+                            <h2 className="text-xl font-semibold mb-2 tracking-tight">
                                 Kritik Sorular
                             </h2>
-                            <p className="text-gray-400">
+                            <p className="text-white/40 text-sm">
                                 Evet için sağa, Hayır için sola kaydır
                             </p>
                         </motion.div>
 
-                        <div className="relative flex h-[420px] w-[750px] max-w-[90vw] items-center justify-center">
+                        <div className="relative flex h-[280px] w-[640px] max-w-[90vw] items-center justify-center">
                             <AnimatePresence>
                                 {visibleQuestions.map((question, idx) => {
                                     const isTop = idx === 0;
@@ -260,17 +256,17 @@ export default function Quiz() {
                                             className="absolute"
                                             initial={{ scale: 0.95, opacity: 0 }}
                                             animate={{
-                                                scale: 1 - idx * 0.05,
-                                                y: idx * 15,
-                                                opacity: 1 - idx * 0.2,
+                                                scale: 1 - idx * 0.03,
+                                                y: idx * 10,
+                                                opacity: 1 - idx * 0.25,
                                                 zIndex: visibleQuestions.length - idx,
                                             }}
                                             exit={{
-                                                x: 300,
+                                                x: 200,
                                                 opacity: 0,
-                                                transition: { duration: 0.3 }
+                                                transition: { duration: 0.25 }
                                             }}
-                                            transition={{ duration: 0.3 }}
+                                            transition={{ duration: 0.25 }}
                                         >
                                             <QuestionCard
                                                 question={question}
@@ -286,14 +282,15 @@ export default function Quiz() {
                         </div>
 
                         <motion.div
-                            className="mt-8"
-                            initial={{ opacity: 0, y: 20 }}
+                            className="mt-6"
+                            initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.3 }}
+                            transition={{ delay: 0.2 }}
                         >
                             <ActionButtons
                                 onLike={() => handleQuestionSwipe('right')}
                                 onDislike={() => handleQuestionSwipe('left')}
+                                onNeutral={() => handleQuestionSwipe('neutral')}
                                 onReset={handleReset}
                                 showReset={true}
                                 disabled={questionIndex >= questions.length}
@@ -302,22 +299,6 @@ export default function Quiz() {
                     </>
                 )}
 
-                <div className="mt-6 flex items-center gap-3 text-center">
-                    <div className="flex gap-1.5">
-                        <kbd className="rounded bg-white/10 px-2 py-1 text-xs text-gray-400">←</kbd>
-                        <span className="text-xs text-gray-500">Geç</span>
-                    </div>
-                    <div className="flex gap-1.5">
-                        <kbd className="rounded bg-white/10 px-2 py-1 text-xs text-gray-400">→</kbd>
-                        <span className="text-xs text-gray-500">Beğen</span>
-                    </div>
-                    {stage === 'de' && (
-                        <div className="flex gap-1.5">
-                            <kbd className="rounded bg-white/10 px-2 py-1 text-xs text-gray-400">↑</kbd>
-                            <span className="text-xs text-gray-500">Süper</span>
-                        </div>
-                    )}
-                </div>
             </div>
         </div>
     );

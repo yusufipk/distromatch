@@ -37,45 +37,45 @@ export default function ShareButton({ distros }: ShareButtonProps) {
       tempDiv.style.position = 'fixed';
       tempDiv.style.left = '-9999px';
       tempDiv.style.width = '1200px';
-      tempDiv.style.padding = '40px';
-      tempDiv.style.background = 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)';
+      tempDiv.style.padding = '60px';
+      tempDiv.style.background = '#0a0a0f';
       tempDiv.style.borderRadius = '24px';
-      tempDiv.style.fontFamily = 'Space Grotesk, sans-serif';
+      tempDiv.style.fontFamily = 'Inter, sans-serif';
 
       // Create content
       tempDiv.innerHTML = `
         <div style="text-align: center; color: white;">
-          <div style="font-size: 48px; font-weight: bold; margin-bottom: 10px; background: linear-gradient(to right, #8B5CF6, #EC4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+          <div style="font-size: 42px; font-weight: 600; margin-bottom: 8px; color: #fff; letter-spacing: -0.02em;">
             DistroMatch Sonuçlarım
           </div>
-          <div style="font-size: 24px; color: #9CA3AF; margin-bottom: 40px;">
+          <div style="font-size: 18px; color: rgba(255,255,255,0.4); margin-bottom: 50px;">
             Bana en uygun Linux dağıtımları
           </div>
           
           ${distros.slice(0, 3).map((distro, index) => `
-            <div style="background: rgba(255, 255, 255, 0.05); border: 2px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 25px; margin-bottom: 20px; text-align: left;">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.04); border-radius: 16px; padding: 30px; margin-bottom: 16px; text-align: left;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
                 <div style="flex: 1;">
-                  <div style="font-size: 48px; font-weight: bold; color: ${distro.colorPalette[0]}; line-height: 1;">
-                    ${index + 1}. ${distro.name}
+                  <div style="font-size: 14px; color: rgba(255,255,255,0.3); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.1em;">
+                    ${index === 0 ? 'Birinci' : index === 1 ? 'İkinci' : 'Üçüncü'}
                   </div>
-                  <div style="font-size: 20px; color: #D1D5DB; margin-top: 8px; margin-bottom: 15px;">
+                  <div style="font-size: 32px; font-weight: 600; color: #fff; line-height: 1.2; letter-spacing: -0.02em;">
+                    ${distro.name}
+                  </div>
+                  <div style="font-size: 16px; color: rgba(255,255,255,0.4); margin-top: 6px;">
                     ${distro.tagline}
                   </div>
-                  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    ${distro.matchReasons.slice(0, 3).map(reason => `
-                      <span style="background: ${distro.colorPalette[0]}33; color: ${distro.colorPalette[0]}; padding: 6px 12px; border-radius: 20px; font-size: 14px; font-weight: 500;">
-                        ${reason}
-                      </span>
-                    `).join('')}
-                  </div>
                 </div>
-                <div style="font-size: 64px; font-weight: bold; color: rgba(255, 255, 255, 0.1); margin-left: 20px; line-height: 1;">
-                  ${distro.score}
+                <div style="font-size: 24px; font-weight: 500; color: rgba(255, 255, 255, 0.2); margin-left: 30px;">
+                  +${distro.score}
                 </div>
               </div>
             </div>
           `).join('')}
+          
+          <div style="margin-top: 40px; font-size: 14px; color: rgba(255,255,255,0.2);">
+            distromatch.app
+          </div>
         </div>
       `;
 
@@ -83,8 +83,8 @@ export default function ShareButton({ distros }: ShareButtonProps) {
 
       // Generate canvas from the div
       const canvas = await html2canvas(tempDiv, {
-        backgroundColor: null,
-        scale: 2, // Higher quality
+        backgroundColor: '#0a0a0f',
+        scale: 2,
       });
 
       // Remove temporary div
@@ -114,48 +114,48 @@ export default function ShareButton({ distros }: ShareButtonProps) {
     <div className="relative">
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-medium hover:shadow-lg hover:shadow-purple-500/50 transition-all"
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
+        className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06] text-white/60 font-medium hover:bg-white/[0.06] transition-all"
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
       >
-        <Share2 className="h-5 w-5" />
+        <Share2 className="h-4 w-4" />
         Paylaş
       </motion.button>
 
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -5 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="absolute bottom-full mb-2 right-0 w-64 bg-gray-900 border border-white/10 rounded-xl p-4 backdrop-blur-xl"
+            exit={{ opacity: 0, y: -5 }}
+            className="absolute bottom-full mb-2 right-0 w-56 bg-[#0c0c12] border border-white/[0.06] rounded-xl p-3 backdrop-blur-xl"
           >
-            <div className="space-y-2">
+            <div className="space-y-1">
               <button
                 onClick={handleCopy}
-                className="w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-left"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/[0.04] transition-colors text-left"
               >
-                {copied ? <Check className="h-5 w-5 text-green-400" /> : <Copy className="h-5 w-5" />}
-                <span className="text-sm text-white">{copied ? 'Kopyalandı!' : 'Linki Kopyala'}</span>
+                {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4 text-white/40" />}
+                <span className="text-sm text-white/60">{copied ? 'Kopyalandı!' : 'Linki Kopyala'}</span>
               </button>
 
               <button
                 onClick={handleTwitterShare}
-                className="w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-left"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/[0.04] transition-colors text-left"
               >
-                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="h-4 w-4 text-white/40" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                 </svg>
-                <span className="text-sm text-white">Twitter'da Paylaş</span>
+                <span className="text-sm text-white/60">Twitter'da Paylaş</span>
               </button>
 
               <button
                 onClick={handleDownload}
                 disabled={isGenerating}
-                className="w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-left disabled:opacity-50"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/[0.04] transition-colors text-left disabled:opacity-50"
               >
-                <Download className="h-5 w-5" />
-                <span className="text-sm text-white">
+                <Download className="h-4 w-4 text-white/40" />
+                <span className="text-sm text-white/60">
                   {isGenerating ? 'Oluşturuluyor...' : 'Resim İndir'}
                 </span>
               </button>
