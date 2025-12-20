@@ -145,26 +145,15 @@ export default function ResultsScreen({ topDistros, roastContext, onReset }: Res
 
       {/* AI Message */}
       <motion.div
-        className="w-full max-w-3xl mt-4"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
+        className="mt-4 text-center max-w-md"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         transition={{ delay: 0.8 }}
       >
-        <div className="relative rounded-2xl overflow-hidden p-6 bg-[#0c0c12] border border-white/[0.04]">
-          <div className="flex items-start gap-4">
-            <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center">
-              <span className="text-base">✨</span>
-            </div>
-            <div>
-              <h3 className="text-sm font-medium text-white/60 mb-2">
-                DistroMatch Diyor ki...
-              </h3>
-              <p className="text-white/40 text-sm leading-relaxed" data-testid="roast-message">
-                {roastMessage}
-              </p>
-            </div>
-          </div>
-        </div>
+        <p className="text-white/50 text-[13px] leading-relaxed" data-testid="roast-message">
+          <span className="text-white/20 text-[9px] uppercase tracking-[0.2em] mr-2 font-bold">Insight:</span>
+          {roastMessage}
+        </p>
       </motion.div>
 
       {/* Footer Actions */}
