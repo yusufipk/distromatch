@@ -1,4 +1,4 @@
-import distrosData from '@/data/distros.json';
+import { distrosData } from '@shared/distros';
 
 export interface ScoredDistro {
   id: string;
@@ -28,14 +28,14 @@ export interface UserPreferences {
 }
 
 const DE_SCORES: Record<string, string[]> = {
-  kde: ['cachyos', 'endeavouros', 'manjaro', 'kubuntu', 'kdeneon', 'opensuse', 'fedora', 'nobara', 'bazzite', 'garuda', 'artix', 'devuan'],
-  plasma: ['cachyos', 'endeavouros', 'manjaro', 'kubuntu', 'kdeneon', 'opensuse', 'fedora', 'nobara', 'bazzite', 'garuda', 'artix', 'devuan'],
-  gnome: ['ubuntu', 'fedora', 'popos', 'zorin', 'debian', 'tails', 'endeavouros', 'manjaro'],
-  xfce: ['mxlinux', 'xubuntu', 'kali', 'qubes', 'endeavouros', 'manjaro', 'devuan'],
+  kde: ['cachyos', 'endeavouros', 'manjaro', 'kubuntu', 'kdeneon', 'opensuse', 'fedora', 'nobara', 'bazzite', 'garuda', 'artix', 'devuan', 'openmandriva', 'solus', 'slackware', 'rocky', 'alma'],
+  plasma: ['cachyos', 'endeavouros', 'manjaro', 'kubuntu', 'kdeneon', 'opensuse', 'fedora', 'nobara', 'bazzite', 'garuda', 'artix', 'devuan', 'openmandriva', 'solus', 'slackware', 'rocky', 'alma'],
+  gnome: ['ubuntu', 'fedora', 'popos', 'zorin', 'debian', 'tails', 'endeavouros', 'manjaro', 'solus', 'rocky', 'alma'],
+  xfce: ['mxlinux', 'xubuntu', 'kali', 'qubes', 'endeavouros', 'manjaro', 'devuan', 'slackware', 'rocky', 'alma', 'linuxlite'],
   cinnamon: ['mint', 'endeavouros', 'manjaro', 'devuan'],
-  mate: ['mxlinux', 'mint', 'parrot', 'ubuntu', 'endeavouros'],
-  lxqt: ['lubuntu', 'endeavouros', 'artix', 'devuan'],
-  budgie: ['endeavouros', 'manjaro', 'cachyos'],
+  mate: ['mxlinux', 'mint', 'parrot', 'ubuntu', 'endeavouros', 'solus', 'rocky', 'alma'],
+  lxqt: ['lubuntu', 'endeavouros', 'artix', 'devuan', 'openmandriva'],
+  budgie: ['endeavouros', 'manjaro', 'cachyos', 'solus'],
   pantheon: ['elementary'],
   cosmic: ['popos'],
   'cosmic/gnome': ['popos'],
@@ -50,7 +50,7 @@ const DE_SCORES: Record<string, string[]> = {
 export function calculateDistroScores(preferences: UserPreferences): ScoredDistro[] {
   const scores: Record<string, number> = {};
   const matchReasons: Record<string, string[]> = {};
-  
+
   distrosData.distros.forEach(distro => {
     scores[distro.id] = 0;
     matchReasons[distro.id] = [];
@@ -89,11 +89,11 @@ export function calculateDistroScores(preferences: UserPreferences): ScoredDistr
   distrosData.criticalQuestions.forEach(question => {
     const prefKey = question.id as keyof UserPreferences;
     const userAnswer = preferences[prefKey];
-    
+
     if (userAnswer === true && question.impact.yes) {
       question.impact.yes.boost?.forEach(distroId => {
         scores[distroId] = (scores[distroId] || 0) + 10;
-        
+
         const reasonMap: Record<string, string> = {
           nvidia: 'NVIDIA desteği mükemmel',
           ram_low: 'Düşük RAM kullanımı',
@@ -104,12 +104,12 @@ export function calculateDistroScores(preferences: UserPreferences): ScoredDistr
           rolling: 'Sürekli güncel kalır',
           old_hardware: 'Eski donanımda harika çalışır'
         };
-        
+
         if (reasonMap[question.id] && !matchReasons[distroId]?.includes(reasonMap[question.id])) {
           matchReasons[distroId]?.push(reasonMap[question.id]);
         }
       });
-      
+
       question.impact.yes.penalty?.forEach(distroId => {
         scores[distroId] = (scores[distroId] || 0) - 8;
       });
@@ -120,13 +120,13 @@ export function calculateDistroScores(preferences: UserPreferences): ScoredDistr
     if (preferences.lowRam && distro.minRAM > 2) {
       scores[distro.id] -= 10;
     }
-    
+
     if (preferences.nvidia && distro.nvidiaSupport === 'excellent') {
       scores[distro.id] += 5;
     } else if (preferences.nvidia && distro.nvidiaSupport === 'poor') {
       scores[distro.id] -= 10;
     }
-    
+
     if (preferences.beginner && distro.difficulty === 'beginner') {
       scores[distro.id] += 5;
       if (!matchReasons[distro.id]?.includes('Kolay kurulum ve kullanım')) {
@@ -135,7 +135,7 @@ export function calculateDistroScores(preferences: UserPreferences): ScoredDistr
     } else if (preferences.beginner && (distro.difficulty === 'advanced' || distro.difficulty === 'expert')) {
       scores[distro.id] -= 15;
     }
-    
+
     if (!preferences.beginner && (distro.difficulty === 'advanced' || distro.difficulty === 'expert')) {
       scores[distro.id] += 3;
       if (!matchReasons[distro.id]?.includes('İleri düzey kullanıcılar için')) {

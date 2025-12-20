@@ -1,40 +1,93 @@
-import { motion } from 'framer-motion';
-import { Terminal, Sparkles } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Terminal, ChevronDown, ExternalLink } from 'lucide-react';
+import { distros } from '@shared/distros';
+import { Link } from 'wouter';
 
 export default function Header() {
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
   return (
     <motion.header
-      className="fixed left-0 right-0 top-0 z-50 flex items-center justify-between px-8 py-6"
-      initial={{ opacity: 0, y: -20 }}
+      className="fixed left-0 right-0 top-0 z-[100] flex items-center justify-between px-8 py-5"
+      initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.1 }}
+      transition={{ delay: 0.1, duration: 0.6 }}
     >
-      <div className="flex items-center gap-4">
-        <motion.div 
-          className="relative rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 p-3"
-          whileHover={{ scale: 1.05, rotate: 5 }}
-          style={{ boxShadow: '0 0 30px rgba(168, 85, 247, 0.4)' }}
+      <Link href="/">
+        <a className="flex items-center gap-3 group">
+          <div className="flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+            <img src="/distromatch_logo.png" alt="DistroMatch Logo" className="w-10 h-10 object-contain opacity-90 group-hover:opacity-100 transition-opacity" />
+          </div>
+          <div>
+            <h1 className="text-base font-semibold text-white/90 tracking-tight" data-testid="text-logo">
+              DistroMatch
+            </h1>
+            <p className="text-[10px] text-white/30 tracking-wide">Sana uygun Linux'u bul</p>
+          </div>
+        </a>
+      </Link>
+
+      <div className="relative" ref={dropdownRef}>
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className={`flex items-center gap-2.5 px-4 py-2 rounded-full border transition-all duration-300 ${isOpen
+            ? 'bg-white/[0.06] border-white/20'
+            : 'bg-white/[0.02] border-white/[0.04] hover:bg-white/[0.04] hover:border-white/[0.1]'
+            }`}
         >
-          <Terminal className="h-7 w-7 text-white" />
-          <motion.div
-            className="absolute -top-1 -right-1"
-            animate={{ scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          >
-            <Sparkles className="h-4 w-4 text-yellow-300" />
-          </motion.div>
-        </motion.div>
-        <div>
-          <h1 className="font-mono text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-200 to-pink-200" data-testid="text-logo">
-            DistroMatch
-          </h1>
-          <p className="text-xs text-white/50">Sana uygun Linux'u bul</p>
-        </div>
-      </div>
-      
-      <div className="flex items-center gap-2 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 px-4 py-2">
-        <div className="h-2 w-2 rounded-full bg-green-400 animate-pulse" />
-        <span className="text-sm text-white/70">6 Dağıtım</span>
+          <div className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${isOpen ? 'bg-emerald-400' : 'bg-emerald-400/60'}`} />
+          <span className="text-xs text-white/50 font-medium">{distros.length} Dağıtım</span>
+          <ChevronDown className={`h-3 w-3 text-white/20 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+        </button>
+
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: 10, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.95 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="absolute right-0 mt-3 w-64 max-h-[420px] overflow-hidden rounded-2xl bg-[#0c0c12]/95 backdrop-blur-xl border border-white/[0.06] shadow-2xl overflow-y-auto custom-scrollbar"
+            >
+              <div className="p-2">
+                <div className="px-3 py-2 text-[10px] font-semibold text-white/20 uppercase tracking-widest border-b border-white/[0.04] mb-1">
+                  Mevcut Dağıtımlar
+                </div>
+                {distros.map((distro) => (
+                  <a
+                    key={distro.id}
+                    href={distro.downloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between group px-3 py-2.5 rounded-xl hover:bg-white/[0.03] transition-colors"
+                  >
+                    <div>
+                      <div className="text-sm font-medium text-white/70 group-hover:text-white transition-colors">
+                        {distro.name}
+                      </div>
+                      <div className="text-[10px] text-white/20 group-hover:text-white/30 transition-colors">
+                        {distro.base} tabanlı
+                      </div>
+                    </div>
+                    <ExternalLink className="h-3 w-3 text-white/0 group-hover:text-white/20 transition-all transform group-hover:translate-x-0.5" />
+                  </a>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.header>
   );
