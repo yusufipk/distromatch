@@ -42,7 +42,13 @@ export default function QuestionCard({ question, onSwipe, isTop, questionNumber,
       whileHover={isTop ? { scale: 1.01 } : {}}
       data-testid={`question-card-${question.id}`}
     >
-      <div className="relative w-[580px] max-w-[88vw] rounded-2xl overflow-hidden bg-[#0c0c12] border border-white/[0.04]">
+      <div
+        className="relative w-[580px] max-w-[88vw] rounded-2xl overflow-hidden bg-[#0c0c12] border transition-all duration-300"
+        style={{
+          borderColor: `${question.colorPalette[0]}B0`,
+          boxShadow: `0 0 25px -5px ${question.colorPalette[0]}40, inset 0 0 15px ${question.colorPalette[0]}20`
+        }}
+      >
         {/* Subtle inner glow */}
         <div className="absolute inset-0 bg-gradient-to-br from-white/[0.01] to-transparent" />
 
@@ -74,23 +80,6 @@ export default function QuestionCard({ question, onSwipe, isTop, questionNumber,
           <h2 className="mb-8 text-2xl font-semibold text-white tracking-tight max-w-md leading-relaxed">
             {question.question}
           </h2>
-
-          {/* Answer hints */}
-          <div className="flex items-center gap-8 text-white/30">
-            <div className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.03] border border-white/[0.04]">
-                <X className="h-4 w-4 text-white/40" />
-              </div>
-              <span className="text-sm">Hayır</span>
-            </div>
-            <div className="h-6 w-px bg-white/[0.06]" />
-            <div className="flex items-center gap-2">
-              <span className="text-sm">Evet</span>
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.03] border border-white/[0.04]">
-                <Check className="h-4 w-4 text-white/40" />
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </motion.div>
