@@ -652,6 +652,120 @@ export const distros: Distro[] = [
         "cons": ["Chinese origin concerns", "DDE can be buggy"]
     },
     {
+        "id": "slackware",
+        "name": "Slackware",
+        "defaultDE": "None (choice)",
+        "availableDEs": ["Xfce", "KDE Plasma", "Fluxbox"],
+        "base": "Independent",
+        "focus": ["stability", "unix-tradition", "simplicity"],
+        "nvidiaSupport": "moderate",
+        "minRAM": 1,
+        "recommendedRAM": 2,
+        "difficulty": "advanced",
+        "rolling": false,
+        "systemd": false,
+        "downloadUrl": "http://www.slackware.com/getslack/",
+        "colorPalette": ["#000000", "#F4A261", "#E76F51"],
+        "tagline": "En eski ve en saf Linux deneyimi",
+        "pros": ["Stable as a rock", "True Unix philosophy", "Educational"],
+        "cons": ["Manual dependency hell", "Very basic tools"]
+    },
+    {
+        "id": "solus",
+        "name": "Solus",
+        "defaultDE": "Budgie",
+        "availableDEs": ["Budgie", "GNOME", "KDE Plasma", "MATE"],
+        "base": "Independent",
+        "focus": ["desktop", "rolling", "curated"],
+        "nvidiaSupport": "good",
+        "minRAM": 2,
+        "recommendedRAM": 4,
+        "difficulty": "beginner",
+        "rolling": true,
+        "systemd": true,
+        "downloadUrl": "https://getsol.us/download/",
+        "colorPalette": ["#5294E2", "#4877B1", "#2E5A8F"],
+        "tagline": "Masaüstü için sıfırdan tasarlanmış distro",
+        "pros": ["Budgie DE creator", "Curated selection", "Rolling but stable"],
+        "cons": ["Smaller repo", "Less support"]
+    },
+    {
+        "id": "rocky",
+        "name": "Rocky Linux",
+        "defaultDE": "GNOME",
+        "availableDEs": ["GNOME", "KDE Plasma", "Xfce", "MATE"],
+        "base": "RHEL",
+        "focus": ["server", "enterprise", "stability"],
+        "nvidiaSupport": "good",
+        "minRAM": 2,
+        "recommendedRAM": 4,
+        "difficulty": "intermediate",
+        "rolling": false,
+        "systemd": true,
+        "downloadUrl": "https://rockylinux.org/download",
+        "colorPalette": ["#10B981", "#059669", "#047857"],
+        "tagline": "CentOS'un gerçek halefi",
+        "pros": ["Enterprise grade", "Long support", "RHEL compatible"],
+        "cons": ["Old packages", "Server focused"]
+    },
+    {
+        "id": "alma",
+        "name": "AlmaLinux",
+        "defaultDE": "GNOME",
+        "availableDEs": ["GNOME", "KDE Plasma", "Xfce", "MATE"],
+        "base": "RHEL",
+        "focus": ["server", "enterprise", "stability"],
+        "nvidiaSupport": "good",
+        "minRAM": 2,
+        "recommendedRAM": 4,
+        "difficulty": "intermediate",
+        "rolling": false,
+        "systemd": true,
+        "downloadUrl": "https://almalinux.org/get-almalinux/",
+        "colorPalette": ["#0F4C81", "#0A3A5E", "#052738"],
+        "tagline": "CloudLinux'un kurumsal hediyesi",
+        "pros": ["RHEL clone", "Enterprise support", "Long term"],
+        "cons": ["Conservative packages", "Desktop not priority"]
+    },
+    {
+        "id": "openmandriva",
+        "name": "OpenMandriva",
+        "defaultDE": "KDE Plasma",
+        "availableDEs": ["KDE Plasma", "LXQt"],
+        "base": "Independent",
+        "focus": ["desktop", "multimedia", "user-friendly"],
+        "nvidiaSupport": "good",
+        "minRAM": 2,
+        "recommendedRAM": 4,
+        "difficulty": "beginner",
+        "rolling": true,
+        "systemd": true,
+        "downloadUrl": "https://www.openmandriva.org/download",
+        "colorPalette": ["#3392D4", "#2A7AB0", "#1F5C85"],
+        "tagline": "Mandriva'nın yaşayan mirası",
+        "pros": ["User friendly", "Good KDE implementation", "Multimedia ready"],
+        "cons": ["Smaller community", "Less known"]
+    },
+    {
+        "id": "linuxlite",
+        "name": "Linux Lite",
+        "defaultDE": "Xfce",
+        "availableDEs": ["Xfce"],
+        "base": "Ubuntu",
+        "focus": ["lightweight", "beginner-friendly", "windows-transition"],
+        "nvidiaSupport": "good",
+        "minRAM": 1,
+        "recommendedRAM": 2,
+        "difficulty": "beginner",
+        "rolling": false,
+        "systemd": true,
+        "downloadUrl": "https://www.linuxliteos.com/download.php",
+        "colorPalette": ["#0078D4", "#005A9E", "#003D6B"],
+        "tagline": "Windows kullanıcıları için hafif geçiş",
+        "pros": ["Very lightweight", "Windows-like interface", "Excellent for old PCs"],
+        "cons": ["Limited to Xfce", "Smaller app selection"]
+    },
+    {
         "id": "qubes",
         "name": "Qubes OS",
         "defaultDE": "Xfce",
@@ -803,7 +917,7 @@ export const criticalQuestions: Question[] = [
         "colorPalette": ["#76B900", "#5C9400", "#3D6200"],
         "impact": {
             "yes": {
-                "boost": ["popos", "nobara", "bazzite", "manjaro", "garuda", "mint", "zorin", "ubuntu", "kubuntu", "cachyos"],
+                "boost": ["popos", "nobara", "bazzite", "manjaro", "garuda", "mint", "zorin", "ubuntu", "kubuntu", "cachyos", "openmandriva", "solus"],
                 "penalty": ["tails", "qubes", "alpine", "antix", "puppy", "nixos"]
             }
         }
@@ -815,7 +929,7 @@ export const criticalQuestions: Question[] = [
         "colorPalette": ["#FF6B6B", "#EE5A5A", "#CC4444"],
         "impact": {
             "yes": {
-                "boost": ["antix", "puppy", "alpine", "lubuntu", "mxlinux", "void", "xubuntu"],
+                "boost": ["antix", "puppy", "alpine", "lubuntu", "mxlinux", "void", "xubuntu", "linuxlite"],
                 "penalty": ["qubes", "garuda", "bazzite", "nobara", "elementary", "ubuntu", "fedora"]
             }
         }
@@ -863,7 +977,7 @@ export const criticalQuestions: Question[] = [
         "colorPalette": ["#3498DB", "#2980B9", "#1F618D"],
         "impact": {
             "yes": {
-                "boost": ["mint", "zorin", "ubuntu", "popos", "manjaro", "elementary", "kubuntu", "lubuntu", "xubuntu", "deepin"],
+                "boost": ["mint", "zorin", "ubuntu", "popos", "manjaro", "elementary", "kubuntu", "lubuntu", "xubuntu", "deepin", "openmandriva", "solus", "linuxlite"],
                 "penalty": ["arch", "gentoo", "nixos", "void", "qubes", "kali", "artix"]
             }
         }
@@ -875,7 +989,7 @@ export const criticalQuestions: Question[] = [
         "colorPalette": ["#1ABC9C", "#16A085", "#117A65"],
         "impact": {
             "yes": {
-                "boost": ["arch", "endeavouros", "manjaro", "opensuse", "cachyos", "garuda", "void", "nixos", "nobara", "bazzite"],
+                "boost": ["arch", "endeavouros", "manjaro", "opensuse", "cachyos", "garuda", "void", "nixos", "nobara", "bazzite", "openmandriva", "solus"],
                 "penalty": ["debian", "mint", "mxlinux", "ubuntu", "elementary"]
             }
         }

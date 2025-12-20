@@ -28,14 +28,14 @@ export interface UserPreferences {
 }
 
 const DE_SCORES: Record<string, string[]> = {
-  kde: ['cachyos', 'endeavouros', 'manjaro', 'kubuntu', 'kdeneon', 'opensuse', 'fedora', 'nobara', 'bazzite', 'garuda', 'artix', 'devuan'],
-  plasma: ['cachyos', 'endeavouros', 'manjaro', 'kubuntu', 'kdeneon', 'opensuse', 'fedora', 'nobara', 'bazzite', 'garuda', 'artix', 'devuan'],
-  gnome: ['ubuntu', 'fedora', 'popos', 'zorin', 'debian', 'tails', 'endeavouros', 'manjaro'],
-  xfce: ['mxlinux', 'xubuntu', 'kali', 'qubes', 'endeavouros', 'manjaro', 'devuan'],
+  kde: ['cachyos', 'endeavouros', 'manjaro', 'kubuntu', 'kdeneon', 'opensuse', 'fedora', 'nobara', 'bazzite', 'garuda', 'artix', 'devuan', 'openmandriva', 'solus', 'slackware', 'rocky', 'alma'],
+  plasma: ['cachyos', 'endeavouros', 'manjaro', 'kubuntu', 'kdeneon', 'opensuse', 'fedora', 'nobara', 'bazzite', 'garuda', 'artix', 'devuan', 'openmandriva', 'solus', 'slackware', 'rocky', 'alma'],
+  gnome: ['ubuntu', 'fedora', 'popos', 'zorin', 'debian', 'tails', 'endeavouros', 'manjaro', 'solus', 'rocky', 'alma'],
+  xfce: ['mxlinux', 'xubuntu', 'kali', 'qubes', 'endeavouros', 'manjaro', 'devuan', 'slackware', 'rocky', 'alma', 'linuxlite'],
   cinnamon: ['mint', 'endeavouros', 'manjaro', 'devuan'],
-  mate: ['mxlinux', 'mint', 'parrot', 'ubuntu', 'endeavouros'],
-  lxqt: ['lubuntu', 'endeavouros', 'artix', 'devuan'],
-  budgie: ['endeavouros', 'manjaro', 'cachyos'],
+  mate: ['mxlinux', 'mint', 'parrot', 'ubuntu', 'endeavouros', 'solus', 'rocky', 'alma'],
+  lxqt: ['lubuntu', 'endeavouros', 'artix', 'devuan', 'openmandriva'],
+  budgie: ['endeavouros', 'manjaro', 'cachyos', 'solus'],
   pantheon: ['elementary'],
   cosmic: ['popos'],
   'cosmic/gnome': ['popos'],
