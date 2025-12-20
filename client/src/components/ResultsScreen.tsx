@@ -3,6 +3,7 @@ import { Trophy, Medal, Award, ExternalLink, RotateCcw, Download } from 'lucide-
 import type { ScoredDistro } from '@/lib/scoring';
 import type { RoastContext } from '@/data/roasts';
 import { generateRoast } from '@/data/roasts';
+import ShareButton from './ShareButton';
 
 interface ResultsScreenProps {
   topDistros: ScoredDistro[];
@@ -166,20 +167,32 @@ export default function ResultsScreen({ topDistros, roastContext, onReset }: Res
         </div>
       </motion.div>
 
-      {/* Reset button */}
-      <motion.button
-        className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06] text-white/60 font-medium hover:bg-white/[0.06] transition-colors"
-        onClick={onReset}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-        data-testid="button-reset"
-      >
-        <RotateCcw className="h-4 w-4" />
-        Tekrar Dene
-      </motion.button>
+      {/* Footer Actions */}
+      <div className="flex items-center gap-4">
+        {/* Reset button */}
+        <motion.button
+          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06] text-white/60 font-medium hover:bg-white/[0.06] transition-colors"
+          onClick={onReset}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          data-testid="button-reset"
+        >
+          <RotateCcw className="h-4 w-4" />
+          Tekrar Dene
+        </motion.button>
+
+        {/* Share Button Integrated */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+        >
+          <ShareButton distros={topDistros} />
+        </motion.div>
+      </div>
     </motion.div>
   );
 }

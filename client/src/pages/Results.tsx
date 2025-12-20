@@ -3,7 +3,6 @@ import { useLocation } from 'wouter';
 import { motion } from 'framer-motion';
 import ResultsScreen from '@/components/ResultsScreen';
 import Header from '@/components/Header';
-import ShareButton from '@/components/ShareButton';
 import type { ScoredDistro, UserPreferences } from '@/lib/scoring';
 import type { RoastContext } from '@/data/roasts';
 
@@ -94,16 +93,6 @@ export default function Results() {
                         roastContext={getRoastContext()}
                         onReset={handleReset}
                     />
-                </motion.div>
-
-                {/* Share Button */}
-                <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1 }}
-                    className="flex justify-center mt-8"
-                >
-                    <ShareButton distros={results} />
                 </motion.div>
             </div>
         </div>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Share2, Download, Copy, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { ScoredDistro } from '@/lib/scoring';
@@ -11,6 +11,17 @@ export default function ShareButton({ distros }: ShareButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
   const shareText = `Benim için en uygun Linux dağıtımı: ${distros[0]?.name}! DistroMatch ile sen de kendi dağıtımını bul 🐧`;
@@ -72,10 +83,6 @@ export default function ShareButton({ distros }: ShareButtonProps) {
               </div>
             </div>
           `).join('')}
-          
-          <div style="margin-top: 40px; font-size: 14px; color: rgba(255,255,255,0.2);">
-            distromatch.app
-          </div>
         </div>
       `;
 
@@ -111,7 +118,7 @@ export default function ShareButton({ distros }: ShareButtonProps) {
   };
 
   return (
-    <div className="relative">
+    <div className="relative" ref={containerRef}>
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06] text-white/60 font-medium hover:bg-white/[0.06] transition-all"
@@ -128,7 +135,7 @@ export default function ShareButton({ distros }: ShareButtonProps) {
             initial={{ opacity: 0, y: -5 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -5 }}
-            className="absolute bottom-full mb-2 right-0 w-56 bg-[#0c0c12] border border-white/[0.06] rounded-xl p-3 backdrop-blur-xl"
+            className="absolute bottom-full mb-2 right-0 w-56 bg-[#0c0c12] border border-white/[0.06] rounded-xl p-3 backdrop-blur-xl shadow-2xl z-[110]"
           >
             <div className="space-y-1">
               <button
@@ -156,7 +163,7 @@ export default function ShareButton({ distros }: ShareButtonProps) {
               >
                 <Download className="h-4 w-4 text-white/40" />
                 <span className="text-sm text-white/60">
-                  {isGenerating ? 'Oluşturuluyor...' : 'Resim İndir'}
+                  {isGenerating ? 'Resim İndiriliyor...' : 'Resim İndir'}
                 </span>
               </button>
             </div>
